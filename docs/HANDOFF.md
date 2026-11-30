@@ -1,5 +1,14 @@
 # Handoff
 
+## AdSense low-value repair: figures for every article + template furniture removed (2026-11-30 KST)
+
+- Current state: all 240 published guides now carry exactly one topic-specific inline-SVG figure, and the repeated machine furniture is gone from the article bodies. Two generators make it repeatable: `scripts/build_article_figures.py` (writes `assets/figures/{slug}.svg` and the `<figure class="post-figure">` block) and `scripts/upgrade_article_structure.py` (deduplicates answer blocks, drops boilerplate sections, renames scaffold headings, rebuilds the TOC).
+- Evidence: before the change the corpus had 0 `<img>` elements in 240 articles and six verbatim paragraph groups shared by 10-100 pages; after it, 240 figures exist, `audit_heading_uniqueness.py` reports 241 pages / 0 failures (previously 30 TOC-label failures), `content_quality.py` reports 0 scaffold leaks, 0 structure issues and 4 repeated-paragraph groups, all of which are site-wide disclosure notes or data tables. Both generators are idempotent: a second run writes nothing.
+- Figure content: only the site's own published planning assumptions (the home calculator's $160/mo, $1,080/yr routine care and $4,800 reserve over five years), the article's own focus keywords, and category-shape diagrams (cost map, three gates, signal check, evidence ladder, one-week test). No new statistics, no stock photography, no per-breed risk verdicts.
+- Scope and boundary: article prose outside the removed boilerplate, titles, URLs, canonical, JSON-LD, AdSense loader (`ca-pub-7865675606131621`), ads.txt, robots.txt, policy pages, and content-schedule.json are unchanged. Sitemap lastmod was refreshed for the 240 rewritten article URLs only.
+- Remaining limit: the machine phrasing inside individual paragraphs was not rewritten; sentence-level editing still needs per-article review.
+- Single next step: after the deploy, confirm the article routes return 200 with the figure and ad loader, then leave the AdSense resubmission itself to the site owner.
+
 ## DogBreedCost source-linked hub repair (2026-08-06 KST)
 
 - Current state: the bounded content-quality repair is live through the Git-connected Vercel production deployment. Commit `80621f1` expands only `/cost/`, `/outdoor-risk/`, and `/methodology/` with source scope, update context, local-verification limits, correction path, and no-diagnosis boundaries. `scripts/build_bls_cost_pages.py` and `scripts/build_outdoor_risk_pages.py` now preserve the two hub explanations on future generation; `BREEDWISE_USE_CACHED_DATA=1` rebuilds only from the checked-in snapshots for deterministic verification.

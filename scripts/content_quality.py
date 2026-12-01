@@ -21,7 +21,7 @@ from pathlib import Path
 # Writer/SEO instructions that should never reach readers. Matched case-insensitively
 # against visible body text only (script/style/head excluded).
 SCAFFOLD_PATTERNS = {
-    "answer-engine instruction": re.compile(r"\b(quick\s+)?answer engines?\b", re.I),
+    "answer-engine instruction": re.compile(r"\b(quick[\s-]+)?answer[\s-]+engines?\b", re.I),
     "keyword instruction": re.compile(r"\b(main|expanded|target|focus)\s+keywords?\b", re.I),
     "keyword guide heading": re.compile(r"why this keyword deserves", re.I),
     "AEO label": re.compile(r"\bAEO\b"),

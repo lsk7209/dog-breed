@@ -42,6 +42,13 @@ class Validation(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "visible writer instructions"):
             publish.validate_published_html(publish.prepare_published_html(html, "blog/x.html"), Path("x.html"))
 
+    def test_p01_hyphenated_answer_engine_heading_is_blocked(self):
+        html = article(body='<h2 id="summary">Answer-engine summary</h2><p>Reader text.</p>')
+        self.assertEqual({leak["type"] for leak in quality.scaffold_leaks(html)},
+                         {"answer-engine instruction"})
+        with self.assertRaisesRegex(RuntimeError, "visible writer instructions"):
+            publish.validate_published_html(publish.prepare_published_html(html, "blog/x.html"), Path("x.html"))
+
     def test_p01_title_rename_alone_does_not_pass(self):
         leak = article(body="<p>This article supports the site instead of competing with existing breed cost guides.</p>")
         self.assertEqual({l["type"] for l in quality.scaffold_leaks(leak)}, {"search-positioning note"})

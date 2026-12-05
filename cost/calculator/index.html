@@ -207,7 +207,15 @@
     bars.textContent = "";
     if(monthly > 0){
       var order = MONTHLY.filter(function(id){ return lines[id] > 0; }).sort(function(a,b){ return lines[b] - lines[a]; });
-      order.forEach(function(id){
+      // whole-number shares that add up to exactly 100 (largest remainder)
+      var raw = order.map(function(id){ return lines[id] / monthly * 100; });
+      var pct = raw.map(function(v){ return Math.floor(v); });
+      var left = 100 - pct.reduce(function(a,b){ return a + b; }, 0);
+      raw.map(function(v,i){ return {i:i, frac: v - Math.floor(v)}; })
+        .sort(function(a,b){ return b.frac - a.frac; })
+        .slice(0, Math.max(0, left))
+        .forEach(function(o){ pct[o.i] += 1; });
+      order.forEach(function(id, idx){
         var share = lines[id] / monthly;
         var row = document.createElement("div");
         row.className = "calc-bar";
@@ -222,7 +230,7 @@
         track.appendChild(fill);
         var val = document.createElement("span");
         val.className = "calc-bar__value";
-        val.textContent = Math.round(share * 100) + "%";
+        val.textContent = pct[idx] + "%";
         row.appendChild(name); row.appendChild(track); row.appendChild(val);
         bars.appendChild(row);
       });

@@ -1,0 +1,294 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dog Ownership Cost Calculator | Monthly, Yearly and First-Year Totals</title><meta name="description" content="Add your own local prices for food, supplies, vet care, grooming, boarding, insurance and training. The calculator totals monthly, yearly and first-year dog costs and shows a three-year view using BLS pet CPI series."><link rel="stylesheet" href="../../assets/site.css"><link rel="canonical" href="https://dogbreedcost.com/cost/calculator/"><meta name="robots" content="index,follow"><meta property="og:title" content="Dog Ownership Cost Calculator | Monthly, Yearly and First-Year Totals"><meta property="og:description" content="Total your own dog costs by month, year and first year, then stress-test them with BLS pet CPI series."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2f6b54"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7865675606131621" crossorigin="anonymous"></script><script async src="https://www.googletagmanager.com/gtag/js?id=G-5FZSHME54N"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-5FZSHME54N');</script><link rel="alternate" type="application/rss+xml" title="BreedWise RSS" href="https://dogbreedcost.com/feed.xml"><meta name="google-site-verification" content="33-RSHdhGx_IC-b1_fpFOHyr-s0P35VSCOwIOFy6UAE"><meta name="naver-site-verification" content="d0084eb5ece035b3d7de4936181ae0dd92022175"></head><body><header class="topbar"><nav class="nav" aria-label="Primary"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true"></span><span>BreedWise</span></a><div class="navlinks"><a href="../../blog/index.html">Blog</a><a href="../../cost/index.html">Cost Data</a><a href="../../outdoor-risk/index.html">Outdoor Risk</a><a href="../../methodology/index.html">Methodology</a><a href="../../about/index.html">About</a><a href="../../contact/index.html">Contact</a><a href="../../privacy-policy/index.html">Privacy</a><a href="../../disclosures/index.html">Disclosures</a></div></nav></header><main><section class="pagehead"><div class="wrap"><p class="kicker">Planning Tool</p><h1>Dog ownership cost calculator.</h1><p class="lead">This tool totals the numbers you already pay: monthly lines for food, supplies, care and support, plus the one-time lines of a first year. It starts blank on purpose. It does not publish an average dog price, and it does not decide what your household should spend.</p></div></section><section class="wrap" style="padding:46px 0"><div class="content"><article class="article">
+<p class="breadcrumbs"><a href="../../index.html">Home</a> / <a href="../index.html">Cost Data</a> / Calculator</p>
+
+<div class="callout"><strong>How to use it:</strong> open your bank app or a food receipt, fill in the lines you actually know, and leave the rest empty. Every result updates as you type, and nothing you enter leaves this browser.</div>
+
+<section class="calc" aria-labelledby="calc-heading">
+<h2 id="calc-heading" style="margin-top:18px">1. Your recurring monthly lines</h2>
+<p>Use the amount that leaves your account in a normal month. If a line is paid yearly (a wellness plan, a licence, a boarding week), divide that yearly amount by 12 before typing it.</p>
+<form class="calc-form" id="calc-form" autocomplete="off" novalidate>
+<div class="calc-block">
+<h3 class="calc-block__title">Routine care</h3>
+<div class="calc-row"><label for="food">Food &amp; treats<span class="calc-hint">Bag or case price ÷ the days it lasts</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="food" name="food" type="text" inputmode="decimal" data-series="food" placeholder="0"></span></div>
+<div class="calc-row"><label for="supplies">Supplies &amp; replacement gear<span class="calc-hint">Litter of pads, poop bags, chews, worn-out gear spread over months</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="supplies" name="supplies" type="text" inputmode="decimal" data-series="supplies" placeholder="0"></span></div>
+<div class="calc-row"><label for="vet">Routine vet &amp; preventive care<span class="calc-hint">Wellness visit, parasite prevention, dental care — the planned part, not emergencies</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="vet" name="vet" type="text" inputmode="decimal" data-series="services" placeholder="0"></span></div>
+<div class="calc-row"><label for="grooming">Grooming<span class="calc-hint">Groomer visit × how often you go ÷ 3 is the monthly share of a quarterly visit</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="grooming" name="grooming" type="text" inputmode="decimal" data-series="services" placeholder="0"></span></div>
+<div class="calc-row"><label for="care">Boarding, daycare or walking<span class="calc-hint">Only the months you normally use it, averaged</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="care" name="care" type="text" inputmode="decimal" data-series="services" placeholder="0"></span></div>
+<div class="calc-row"><label for="training">Training, classes or a trainer<span class="calc-hint">Course price ÷ number of months you will spread it over</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="training" name="training" type="text" inputmode="decimal" data-series="services" placeholder="0"></span></div>
+<div class="calc-row"><label for="insurance">Pet insurance premium<span class="calc-hint">Monthly premium after any discount. No public CPI series covers this line, so it is held flat in the three-year view.</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="insurance" name="insurance" type="text" inputmode="decimal" data-series="flat" placeholder="0"></span></div>
+<div class="calc-row"><label for="other">Anything else recurring<span class="calc-hint">Daycare deposit, waste service, a second food for a sensitive stomach</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="other" name="other" type="text" inputmode="decimal" data-series="flat" placeholder="0"></span></div>
+</div>
+
+<div class="calc-block">
+<h3 class="calc-block__title">One-time lines in the first year</h3>
+<p class="calc-block__note">These do not repeat. Keep them separate from the monthly lines so the first year is not confused with a normal year.</p>
+<div class="calc-row"><label for="acquire">Adoption or purchase fee<span class="calc-hint">Shelter fee, breeder fee, transport — whatever you actually paid or were quoted</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="acquire" name="acquire" type="text" inputmode="decimal" placeholder="0"></span></div>
+<div class="calc-row"><label for="setup">Crate, bed, bowls, leash, carrier<span class="calc-hint">Add the items you bought in the first month</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="setup" name="setup" type="text" inputmode="decimal" placeholder="0"></span></div>
+<div class="calc-row"><label for="startvet">First vet visit, vaccines, microchip<span class="calc-hint">The initial work-up quoted by your clinic, before routine care begins</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="startvet" name="startvet" type="text" inputmode="decimal" placeholder="0"></span></div>
+<div class="calc-row"><label for="fix">Spay, neuter or dental at intake<span class="calc-hint">Only if it is scheduled or already done in the first year</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="fix" name="fix" type="text" inputmode="decimal" placeholder="0"></span></div>
+<div class="calc-row"><label for="deposit">Deposit, pet rent or registration fee<span class="calc-hint">Housing charge or city licence paid once at the start</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="deposit" name="deposit" type="text" inputmode="decimal" placeholder="0"></span></div>
+</div>
+
+<div class="calc-actions"><button class="button" type="button" id="calc-copy">Copy summary</button><button class="calc-reset" type="reset" id="calc-reset">Clear all lines</button><span class="calc-status" id="calc-status" role="status" aria-live="polite"></span></div>
+</form>
+
+<h2 style="margin-top:34px">2. Your totals</h2>
+<div class="calc-results" id="calc-results" aria-live="polite">
+<div class="calc-tiles">
+<div class="calc-tile"><span class="calc-tile__label">Monthly recurring</span><strong id="out-monthly">$0</strong></div>
+<div class="calc-tile"><span class="calc-tile__label">Yearly recurring</span><strong id="out-yearly">$0</strong></div>
+<div class="calc-tile calc-tile--accent"><span class="calc-tile__label">First year, all in</span><strong id="out-first">$0</strong></div>
+<div class="calc-tile"><span class="calc-tile__label">Per day</span><strong id="out-daily">$0</strong></div>
+</div>
+<p class="calc-empty" id="calc-empty">No lines filled yet. The totals stay at $0 until you enter your own numbers.</p>
+<div class="calc-breakdown" id="calc-breakdown" hidden>
+<h3 class="calc-block__title" style="margin-top:0">Where the monthly money goes</h3>
+<div class="calc-bars" id="calc-bars"></div>
+</div>
+<div class="calc-projection" id="calc-projection" hidden>
+<h3 class="calc-block__title">3. Three-year view at today's public CPI pace</h3>
+<p class="calc-projection__note">Year 2 and year 3 repeat your monthly lines at the change each category shows in the BLS series below. Insurance and "anything else" are held flat because no series here covers them. The one-time lines are counted once, in the first year.</p>
+<table class="table">
+<thead><tr><th scope="col">Year</th><th scope="col">Recurring</th><th scope="col">One-time</th><th scope="col">Total</th></tr></thead>
+<tbody id="projection-body"></tbody>
+</table>
+<p class="calc-foot" id="cpi-foot"></p>
+</div>
+</div>
+</section>
+
+<h2>What the totals include, and what they leave out</h2>
+<p>The totals are a sum of the lines you typed. Nothing is added for emergencies, a new diagnosis, a move, a second pet, or a change of food, because those amounts are not knowable from a page. A household that wants a reserve usually keeps a separate line for it rather than folding a guess into a monthly figure.</p>
+<p>The calculator also does not judge whether a line is necessary. A trainer, a daycare day, or a prescription diet is a household decision, and in health or diet questions the qualified professional treating the dog is the right source, not a cost tool.</p>
+
+<h2>Reading the three-year view honestly</h2>
+<p>The three-year table is a stress test, not a forecast. It answers one narrow question: if each category keeps moving at the pace its public index showed over the latest available period, what does the same monthly plan cost later? It cannot know a clinic's new price list, a store's promotion, or a change in the dog's needs.</p>
+<p>Insurance is deliberately held flat. Public CPI series cover pet food and treats, purchases of pets and pet supplies, and pet services. A premium is a contract term set by an insurer, so extending a CPI pace to it would invent a number the source does not support.</p>
+
+<h2>Where each line comes from</h2>
+<p>Each recurring line is mapped to the closest BLS series so the projection uses a matching pace. Routine vet care, grooming, boarding, walking and training fall under pet services; food and treats under the food series; supplies, chews and replacement gear under the supplies series. A line that straddles two categories, such as a food-and-supply subscription, is best split into two entries so the projection does not overstate one pace.</p>
+
+<h2>How to fill the lines when you do not know a price</h2>
+<ol>
+<li><strong>Food:</strong> divide the price of one bag or case by the number of days it lasts. A 30-day bag that costs $60 is $2 a day, or about $61 a month.</li>
+<li><strong>Grooming:</strong> multiply one visit by visits per year, then divide by 12. Four visits at $70 are $280 a year, about $23 a month.</li>
+<li><strong>Vet:</strong> use the preventive plan or the amount you budgeted, not last year's emergency bill. Emergencies belong in a reserve, not in a monthly average.</li>
+<li><strong>Boarding and walking:</strong> average across the whole year. Two weeks of boarding in summer is a yearly cost spread over twelve months, not a monthly habit.</li>
+<li><strong>One-time lines:</strong> take the figures from the receipt, the shelter paperwork, or the clinic's written estimate. If a cost is still a quote, enter the quote and note that it can move.</li>
+</ol>
+
+<h2>What to verify locally</h2>
+<p>National series and this page cannot supply your clinic's prices, your building's pet rules, your insurer's exclusions, or whether a groomer in your area takes your dog's coat. Collect those facts from the businesses themselves, in writing where a deposit or contract is involved. If you are comparing two households or two breeds, keep the same categories and the same period so the comparison is like for like.</p>
+
+<h2 class="faq-heading">Questions</h2>
+<dl class="faq">
+<dt>Why does the calculator start with empty lines instead of an average?</dt>
+<dd>A published average is a national figure that does not describe a clinic in your town, your food format, or your dog's size. An empty line keeps the tool from putting a number in your plan that you did not choose. If you want a sanity check, compare your own total with the direction of the public index notes in the <a href="../index.html">cost hub</a>.</dd>
+<dt>Does the three-year view predict what I will pay?</dt>
+<dd>No. It repeats your own monthly lines at the latest pace each public series reported. Prices can rise faster, slower, or not at all. Treat the later years as a range to plan around, then replace them with real prices as they arrive.</dd>
+<dt>Why is insurance flat?</dt>
+<dd>The three series used here cover pet food, pet supplies, and pet services. A premium is set by an insurance contract, so no series on this site supports a pace for it. Holding it flat is the honest option.</dd>
+<dt>Should I include emergency care?</dt>
+<dd>Keep it out of the monthly lines unless you pay a fixed plan that covers it. Emergencies are irregular and can be large, so a separate reserve, an insurance policy, or a credit plan is a different decision from a monthly average. A veterinarian can explain what a plan actually covers.</dd>
+<dt>My dog is a large breed. Does the tool handle that?</dt>
+<dd>It handles it through your numbers, not through a breed table. A large dog usually shows up as a higher food and supplies line, and often a higher medication line. The breed pages on this site describe size and health-risk context, but the amounts still come from your local prices.</dd>
+<dt>Is anything I type saved?</dt>
+<dd>No. The calculation runs in this browser, the page does not write your inputs to storage, and nothing is sent to a server. Reloading the page clears the form.</dd>
+</dl>
+
+<h2>Source and update record</h2>
+<p>The three series in the projection come from the site's saved BLS Public Data API snapshot and are shown in the table above with their series IDs, latest period, and value. The snapshot date is stated in the <a href="../index.html">cost hub</a>. For definitions, see the <a href="https://www.bls.gov/cpi/" rel="nofollow noopener">BLS CPI program</a> and the <a href="https://www.bls.gov/developers/api_signature_v2.htm" rel="nofollow noopener">API documentation</a>. If a series changes, a value looks wrong, or a page overstates what these numbers support, send the URL and the source detail through <a href="../../contact/index.html">Corrections</a>.</p>
+<p class="note"><strong>Boundary:</strong> BreedWise publishes educational planning material. This calculator does not diagnose pets, recommend treatment, rank insurers, promise affordability, or decide whether a household should acquire a dog. Read the <a href="../../methodology/index.html">methodology</a> for the source and professional-question boundaries that apply to every page on this site.</p>
+<p class="meta" style="margin-top:26px">Last updated 2026-12-05 · BreedWise cost data hub</p>
+</article>
+<aside class="toc" aria-label="On this page"><strong>On this page</strong><a href="#calc-heading">Monthly lines</a><a href="#calc-results">Totals</a><hr><strong>Related data notes</strong><a href="../pet-food-inflation.html">Pet food inflation</a><a href="../pet-supplies-inflation.html">Pet supplies inflation</a><a href="../pet-services-inflation.html">Pet services inflation</a><hr><a href="../../blog/index.html">Breed risk and cost articles</a><a href="../../methodology/index.html">Methodology</a></aside></div></section></main><footer class="footer"><div class="wrap"><span>&copy; 2026 BreedWise. Informational planning content only.</span><span><a href="../../terms/index.html">Terms</a> &middot; <a href="../../privacy-policy/index.html">Privacy Policy</a> &middot; <a href="../../disclosures/index.html">Disclosures</a> &middot; <a href="../../contact/index.html">Contact</a></span></div></footer>
+<style>
+.calc{border:1px solid var(--line);border-radius:10px;background:#fff;padding:22px;margin:26px 0 10px}
+.calc-form{display:grid;gap:22px}
+.calc-block{border-top:1px solid var(--line);padding-top:16px}
+.calc-block:first-child{border-top:0;padding-top:0}
+.calc-block__title{margin:0 0 6px;font-size:19px;line-height:1.2}
+.calc-block__note{margin:0 0 4px;color:var(--muted);font-size:15px}
+.calc-row{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:14px;align-items:start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.calc-row:last-child{border-bottom:0}
+.calc-row label{font-weight:750;font-size:16px;line-height:1.35}
+.calc-hint{display:block;margin-top:3px;color:var(--muted);font-size:13.5px;font-weight:500;line-height:1.45}
+.calc-input{display:flex;align-items:center;gap:4px;border:1px solid #b9c7bd;border-radius:7px;background:#fff;padding:0 10px;min-height:44px}
+.calc-input span{color:var(--muted);font-weight:800}
+.calc-input input{width:100%;border:0;padding:10px 0;font:inherit;font-weight:700;background:transparent;text-align:right}
+.calc-input input:focus-visible,.calc-reset:focus-visible,.calc-tile:focus-visible{outline:3px solid rgba(47,95,143,.35);outline-offset:2px}
+.calc-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.calc-reset{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:750;text-decoration:underline;cursor:pointer;padding:6px 2px}
+.calc-status{color:var(--green);font-weight:750;font-size:14px}
+.calc-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.calc-tile{border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:14px}
+.calc-tile--accent{background:var(--green-2);border-color:#bfe0cb}
+.calc-tile__label{display:block;color:var(--muted);font-size:13px;font-weight:750;line-height:1.3}
+.calc-tile strong{display:block;margin-top:6px;font-size:25px;line-height:1.1;letter-spacing:-.01em}
+.calc-empty{color:var(--muted);font-size:15px;margin:0 0 6px}
+.calc-bars{display:grid;gap:9px}
+.calc-bar{display:grid;grid-template-columns:minmax(120px,200px) minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:14px}
+.calc-bar__track{height:10px;border-radius:6px;background:#eef3ef;overflow:hidden}
+.calc-bar__fill{display:block;height:100%;border-radius:6px;background:var(--green)}
+.calc-bar:nth-child(3n+2) .calc-bar__fill{background:var(--blue)}
+.calc-bar:nth-child(3n) .calc-bar__fill{background:var(--amber)}
+.calc-bar__value{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.calc-projection{margin-top:24px}
+.calc-projection .table{font-variant-numeric:tabular-nums}
+.calc-projection__note{color:var(--muted);font-size:15px}
+.calc-foot{color:var(--muted);font-size:13.5px;line-height:1.5}
+@media(max-width:700px){.calc-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-row{grid-template-columns:1fr}.calc-bar{grid-template-columns:1fr 70px;grid-template-areas:"name value" "track track";gap:4px 10px}.calc-bar__name{grid-area:name}.calc-bar__track{grid-area:track}.calc-bar__value{grid-area:value}.calc{padding:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Dog Ownership Cost Calculator","description":"Totals a household's own dog costs by month, year and first year and shows a three-year view using BLS pet CPI series.","url":"https://dogbreedcost.com/cost/calculator/","applicationCategory":"FinanceApplication","operatingSystem":"Web","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"BreedWise","url":"https://dogbreedcost.com/"}}</script>
+<script>
+(function(){
+  "use strict";
+  // Values are copied from the site's saved BLS Public Data API snapshot (data/bls_pet_cost_cpi.json).
+  var CPI = {
+    food: {id:"CUUR0000SS61031", item:"Pet food and treats", latest:{y:2026, m:"October", v:195.267}, prior:{y:2025, m:"November", v:190.625}},
+    supplies: {id:"CUUR0000SS61032", item:"Purchase of pets, pet supplies, accessories", latest:{y:2026, m:"October", v:133.525}, prior:{y:2025, m:"November", v:131.631}},
+    services: {id:"CUUR0000SS62053", item:"Pet services", latest:{y:2026, m:"October", v:280.255}, prior:{y:2025, m:"November", v:271.556}}
+  };
+  var RATE = {};
+  Object.keys(CPI).forEach(function(k){
+    var s = CPI[k];
+    RATE[k] = Math.max(0, (s.latest.v / s.prior.v) - 1);
+  });
+  var MONTHLY = ["food","supplies","vet","grooming","care","training","insurance","other"];
+  var LABELS = {food:"Food & treats", supplies:"Supplies & gear", vet:"Routine vet", grooming:"Grooming", care:"Boarding/ daycare/ walking", training:"Training", insurance:"Insurance", other:"Other recurring"};
+  var ONETIME = ["acquire","setup","startvet","fix","deposit"];
+  var form = document.getElementById("calc-form");
+  var status = document.getElementById("calc-status");
+
+  function num(id){
+    var el = document.getElementById(id);
+    if(!el) return 0;
+    var raw = String(el.value || "").replace(/[^0-9.]/g, "");
+    if(!raw) return 0;
+    var n = parseFloat(raw);
+    return isFinite(n) && n > 0 ? n : 0;
+  }
+  function money(n){
+    var r = Math.round(n * 100) / 100;
+    var parts = (r % 1 === 0 ? String(r) : r.toFixed(2)).split(".");
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return "$" + parts.join(".");
+  }
+  function seriesOf(id){
+    var el = document.getElementById(id);
+    return el && el.getAttribute("data-series") === "flat" ? "flat" : (el ? el.getAttribute("data-series") : "flat");
+  }
+
+  function compute(){
+    var lines = {};
+    var monthly = 0;
+    MONTHLY.forEach(function(id){
+      var v = num(id);
+      lines[id] = v;
+      monthly += v;
+    });
+    var oneTime = 0;
+    ONETIME.forEach(function(id){ oneTime += num(id); });
+
+    var yearly = monthly * 12;
+    var firstYear = yearly + oneTime;
+    var daily = monthly / 30.4;
+
+    document.getElementById("out-monthly").textContent = money(monthly);
+    document.getElementById("out-yearly").textContent = money(yearly);
+    document.getElementById("out-first").textContent = money(firstYear);
+    document.getElementById("out-daily").textContent = money(daily);
+
+    var anyValue = monthly > 0 || oneTime > 0;
+    document.getElementById("calc-empty").hidden = anyValue;
+    document.getElementById("calc-breakdown").hidden = !(monthly > 0);
+
+    var bars = document.getElementById("calc-bars");
+    bars.textContent = "";
+    if(monthly > 0){
+      var order = MONTHLY.filter(function(id){ return lines[id] > 0; }).sort(function(a,b){ return lines[b] - lines[a]; });
+      order.forEach(function(id){
+        var share = lines[id] / monthly;
+        var row = document.createElement("div");
+        row.className = "calc-bar";
+        var name = document.createElement("span");
+        name.className = "calc-bar__name";
+        name.textContent = LABELS[id];
+        var track = document.createElement("span");
+        track.className = "calc-bar__track";
+        var fill = document.createElement("span");
+        fill.className = "calc-bar__fill";
+        fill.style.width = Math.max(2, Math.round(share * 100)) + "%";
+        track.appendChild(fill);
+        var val = document.createElement("span");
+        val.className = "calc-bar__value";
+        val.textContent = Math.round(share * 100) + "%";
+        row.appendChild(name); row.appendChild(track); row.appendChild(val);
+        bars.appendChild(row);
+      });
+    }
+
+    var proj = document.getElementById("calc-projection");
+    proj.hidden = !anyValue;
+    if(anyValue){
+      var bySeries = {food:0, supplies:0, services:0, flat:0};
+      MONTHLY.forEach(function(id){
+        var s = seriesOf(id);
+        if(!bySeries.hasOwnProperty(s)) s = "flat";
+        bySeries[s] += lines[id];
+      });
+      var y2 = 0, y3 = 0;
+      Object.keys(bySeries).forEach(function(s){
+        var base = bySeries[s];
+        var rate = RATE[s] || 0;
+        y2 += base * 12 * (1 + rate);
+        y3 += base * 12 * Math.pow(1 + rate, 2);
+      });
+      var body = document.getElementById("projection-body");
+      body.textContent = "";
+      [["Year 1", yearly, oneTime, firstYear], ["Year 2", y2, 0, y2], ["Year 3", y3, 0, y3]].forEach(function(row, i){
+        var tr = document.createElement("tr");
+        row.forEach(function(cell, j){
+          var c = document.createElement(j === 0 ? "th" : "td");
+          if(j === 0) c.setAttribute("scope", "row");
+          c.textContent = j === 0 ? cell : money(cell);
+          if(i === 2 && j === 3) c.style.fontWeight = "850";
+          tr.appendChild(c);
+        });
+        body.appendChild(tr);
+      });
+      var threeYear = firstYear + y2 + y3;
+      document.getElementById("cpi-foot").textContent =
+        "Three-year total: " + money(threeYear) + ". Paces used: food " + (RATE.food*100).toFixed(1) + "%, supplies " + (RATE.supplies*100).toFixed(1) + "%, services " + (RATE.services*100).toFixed(1) + "% (" + CPI.food.latest.m + " " + CPI.food.latest.y + " index against " + CPI.food.prior.m + " " + CPI.food.prior.y + " for each series). Insurance and other recurring lines are held flat.";
+    }
+  }
+
+  form.addEventListener("input", compute);
+  form.addEventListener("submit", function(e){ e.preventDefault(); });
+  document.getElementById("calc-reset").addEventListener("click", function(){
+    setTimeout(function(){ compute(); status.textContent = "Lines cleared."; }, 0);
+  });
+
+  document.getElementById("calc-copy").addEventListener("click", function(){
+    var lines = [];
+    MONTHLY.concat(ONETIME).forEach(function(id){
+      var v = num(id);
+      if(v > 0) lines.push(LABELS[id] || (id === "acquire" ? "Adoption or purchase fee" : id === "setup" ? "Crate, bed, bowls, leash" : id === "startvet" ? "First vet, vaccines, microchip" : id === "fix" ? "Spay, neuter or dental" : id === "deposit" ? "Deposit, pet rent, registration" : id) + ": " + money(v));
+    });
+    if(!lines.length){ status.textContent = "Nothing to copy yet."; return; }
+    var text = "Dog cost summary (BreedWise)\n" + lines.join("\n") +
+      "\nMonthly recurring: " + document.getElementById("out-monthly").textContent +
+      "\nYearly recurring: " + document.getElementById("out-yearly").textContent +
+      "\nFirst year all in: " + document.getElementById("out-first").textContent;
+    var done = function(){ status.textContent = "Summary copied."; };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ status.textContent = "Copy blocked by the browser. Select the totals and copy manually."; });
+    } else {
+      status.textContent = "Copy is not available in this browser. Select the totals and copy manually.";
+    }
+  });
+
+  compute();
+})();
+</script>
+</body></html>

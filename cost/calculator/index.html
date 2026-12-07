@@ -26,7 +26,7 @@
 <div class="calc-row"><label for="setup">Crate, bed, bowls, leash, carrier<span class="calc-hint">Add the items you bought in the first month</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="setup" name="setup" type="text" inputmode="decimal" placeholder="0"></span></div>
 <div class="calc-row"><label for="startvet">First vet visit, vaccines, microchip<span class="calc-hint">The initial work-up quoted by your clinic, before routine care begins</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="startvet" name="startvet" type="text" inputmode="decimal" placeholder="0"></span></div>
 <div class="calc-row"><label for="fix">Spay, neuter or dental at intake<span class="calc-hint">Only if it is scheduled or already done in the first year</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="fix" name="fix" type="text" inputmode="decimal" placeholder="0"></span></div>
-<div class="calc-row"><label for="deposit">Deposit, pet rent or registration fee<span class="calc-hint">Housing charge or city licence paid once at the start</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="deposit" name="deposit" type="text" inputmode="decimal" placeholder="0"></span></div>
+<div class="calc-row"><label for="deposit">One-time deposit or registration fee<span class="calc-hint">One-time housing or licensing charge. Put monthly pet rent in Other recurring instead. A refundable deposit is cash needed upfront, not necessarily a final cost.</span></label><span class="calc-input"><span aria-hidden="true">$</span><input id="deposit" name="deposit" type="text" inputmode="decimal" placeholder="0"></span></div>
 </div>
 
 <div class="calc-actions"><button class="button" type="button" id="calc-copy">Copy summary</button><button class="calc-reset" type="reset" id="calc-reset">Clear all lines</button><span class="calc-status" id="calc-status" role="status" aria-live="polite"></span></div>
@@ -37,9 +37,10 @@
 <div class="calc-tiles">
 <div class="calc-tile"><span class="calc-tile__label">Monthly recurring</span><strong id="out-monthly">$0</strong></div>
 <div class="calc-tile"><span class="calc-tile__label">Yearly recurring</span><strong id="out-yearly">$0</strong></div>
-<div class="calc-tile calc-tile--accent"><span class="calc-tile__label">First year, all in</span><strong id="out-first">$0</strong></div>
-<div class="calc-tile"><span class="calc-tile__label">Per day</span><strong id="out-daily">$0</strong></div>
+<div class="calc-tile calc-tile--accent"><span class="calc-tile__label">First year (entered costs)</span><strong id="out-first">$0</strong></div>
+<div class="calc-tile"><span class="calc-tile__label">Per day (recurring)</span><strong id="out-daily">$0</strong></div>
 </div>
+<p class="calc-foot"><strong>One-time costs entered:</strong> <span id="out-onetime">$0</span>. Add these once to yearly recurring costs. Emergency savings are separate unless you include an actual expense in a line above.</p>
 <p class="calc-empty" id="calc-empty">No lines filled yet. The totals stay at $0 until you enter your own numbers.</p>
 <div class="calc-breakdown" id="calc-breakdown" hidden>
 <h3 class="calc-block__title" style="margin-top:0">Where the monthly money goes</h3>
@@ -58,6 +59,8 @@
 </section>
 
 <h2>What the totals include, and what they leave out</h2>
+<p><strong>Worked example, not a price estimate:</strong> suppose food is $60, routine care $25 and other recurring costs $15 per month. That totals $100 per month, or $1,200 per year. An adoption fee of $200 and $150 in first-time supplies add $350 once, for $1,550 in entered first-year costs.</p>
+<p>If you decide to earmark a separate $300 emergency reserve in this illustration, the first-year cash planning target becomes $1,850. The $300 is money set aside, not money already spent or an estimate of a vet bill. Choose your own reserve based on written local quotes, financial circumstances and any deductible or exclusions; do not count the reserve again as an expense.</p>
 <p>The totals are a sum of the lines you typed. Nothing is added for emergencies, a new diagnosis, a move, a second pet, or a change of food, because those amounts are not knowable from a page. A household that wants a reserve usually keeps a separate line for it rather than folding a guess into a monthly figure.</p>
 <p>The calculator also does not judge whether a line is necessary. A trainer, a daycare day, or a prescription diet is a household decision, and in health or diet questions the qualified professional treating the dog is the right source, not a cost tool.</p>
 
@@ -196,6 +199,7 @@
 
     document.getElementById("out-monthly").textContent = money(monthly);
     document.getElementById("out-yearly").textContent = money(yearly);
+    document.getElementById("out-onetime").textContent = money(oneTime);
     document.getElementById("out-first").textContent = money(firstYear);
     document.getElementById("out-daily").textContent = money(daily);
 
@@ -281,13 +285,14 @@
     var lines = [];
     MONTHLY.concat(ONETIME).forEach(function(id){
       var v = num(id);
-      if(v > 0) lines.push(LABELS[id] || (id === "acquire" ? "Adoption or purchase fee" : id === "setup" ? "Crate, bed, bowls, leash" : id === "startvet" ? "First vet, vaccines, microchip" : id === "fix" ? "Spay, neuter or dental" : id === "deposit" ? "Deposit, pet rent, registration" : id) + ": " + money(v));
+      if(v > 0) lines.push(LABELS[id] || (id === "acquire" ? "Adoption or purchase fee" : id === "setup" ? "Crate, bed, bowls, leash" : id === "startvet" ? "First vet, vaccines, microchip" : id === "fix" ? "Spay, neuter or dental" : id === "deposit" ? "One-time deposit or registration" : id) + ": " + money(v));
     });
     if(!lines.length){ status.textContent = "Nothing to copy yet."; return; }
     var text = "Dog cost summary (BreedWise)\n" + lines.join("\n") +
       "\nMonthly recurring: " + document.getElementById("out-monthly").textContent +
       "\nYearly recurring: " + document.getElementById("out-yearly").textContent +
-      "\nFirst year all in: " + document.getElementById("out-first").textContent;
+      "\nOne-time costs entered: " + document.getElementById("out-onetime").textContent +
+      "\nFirst year (entered costs): " + document.getElementById("out-first").textContent;
     var done = function(){ status.textContent = "Summary copied."; };
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(done, function(){ status.textContent = "Copy blocked by the browser. Select the totals and copy manually."; });

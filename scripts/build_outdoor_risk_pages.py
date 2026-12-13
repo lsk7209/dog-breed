@@ -155,9 +155,12 @@ def read_json(url: str, headers: dict[str, str] | None = None, retries: int = 3)
             last_error = error
             if attempt < retries - 1:
                 time.sleep(2 ** attempt)
-    # Chain only the error type name: urllib errors can embed the full request URL.
+    # Chain only the error type name and HTTP status: urllib errors can embed the full request URL.
+    detail = type(last_error).__name__
+    if isinstance(last_error, urllib.error.HTTPError):
+        detail = f"{detail} {last_error.code}"
     raise RuntimeError(
-        f"Failed to fetch {redact_url(url)} after {retries} attempts ({type(last_error).__name__})"
+        f"Failed to fetch {redact_url(url)} after {retries} attempts ({detail})"
     ) from None
 
 
@@ -187,7 +190,14 @@ def fetch_airnow(location: dict[str, object]) -> list[dict[str, object]]:
             "API_KEY": key,
         }
     )
-    data = read_json(f"https://www.airnowapi.org/aq/observation/zipCode/current/?{query}")
+    try:
+        data = read_json(f"https://www.airnowapi.org/aq/observation/zipCode/current/?{query}")
+    except RuntimeError as error:
+        # AirNow is a secondary input. When it is down or the key is rejected, keep refreshing the
+        # NWS forecast and let the page say the AQI observation is missing (label "incomplete")
+        # instead of freezing every page on an old snapshot.
+        print(f"warning: AirNow unavailable for {location['zip']}: {error}", file=sys.stderr)
+        return []
     return data if isinstance(data, list) else []
 
 

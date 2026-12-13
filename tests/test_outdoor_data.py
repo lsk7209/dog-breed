@@ -150,5 +150,27 @@ class SecretRedaction(unittest.TestCase):
         self.assertIn("zipCode=1", redacted)
 
 
+class AirNowOutage(unittest.TestCase):
+    def test_airnow_failure_degrades_to_incomplete(self):
+        original_read_json = outdoor.read_json
+        original_key = outdoor.read_airnow_key
+
+        def failing_read_json(url, headers=None, retries=3):
+            raise RuntimeError("Failed to fetch https://www.airnowapi.org/ after 3 attempts (HTTPError 401)")
+
+        outdoor.read_json = failing_read_json
+        outdoor.read_airnow_key = lambda: "TESTKEY"
+        try:
+            air = outdoor.fetch_airnow(LOCATION)
+        finally:
+            outdoor.read_json = original_read_json
+            outdoor.read_airnow_key = original_key
+        self.assertEqual(air, [])
+        page = page_for(MILD, air)
+        self.assertEqual(page["data_status"]["overall"], "partial")
+        self.assertNotEqual(page["risk_level"], "low")
+        outdoor.validate_dataset({"pages": {slug: page_for(MILD, air) | {"slug": slug} for slug in outdoor.LOCATIONS}})
+
+
 if __name__ == "__main__":
     unittest.main()

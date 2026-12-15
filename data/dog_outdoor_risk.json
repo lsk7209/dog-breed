@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14T12:43:46+09:00",
+  "updated": "2026-12-15T18:59:43+09:00",
   "sources": [
     "NWS API",
     "AirNow API"
@@ -28,36 +28,16 @@
         "air_quality": "unavailable",
         "overall": "partial"
       },
-      "forecast_generated_at": "2026-12-14T01:01:17+00:00",
-      "forecast_updated_at": "2026-12-13T22:46:24+00:00",
+      "forecast_generated_at": "2026-12-15T07:14:21+00:00",
+      "forecast_updated_at": "2026-12-15T06:32:41+00:00",
       "nws_periods": [
         {
-          "name": "Tonight",
-          "startTime": "2026-12-13T18:00:00-07:00",
-          "endTime": "2026-12-14T06:00:00-07:00",
-          "temperature": 38,
+          "name": "Overnight",
+          "startTime": "2026-12-15T00:00:00-07:00",
+          "endTime": "2026-12-15T06:00:00-07:00",
+          "temperature": 40,
           "temperatureUnit": "F",
           "windSpeed": "0 to 5 mph",
-          "shortForecast": "Clear",
-          "probabilityOfPrecipitation": 0.0
-        },
-        {
-          "name": "Monday",
-          "startTime": "2026-12-14T06:00:00-07:00",
-          "endTime": "2026-12-14T18:00:00-07:00",
-          "temperature": 63,
-          "temperatureUnit": "F",
-          "windSpeed": "0 mph",
-          "shortForecast": "Sunny",
-          "probabilityOfPrecipitation": 0.0
-        },
-        {
-          "name": "Monday Night",
-          "startTime": "2026-12-14T18:00:00-07:00",
-          "endTime": "2026-12-15T06:00:00-07:00",
-          "temperature": 41,
-          "temperatureUnit": "F",
-          "windSpeed": "0 mph",
           "shortForecast": "Clear",
           "probabilityOfPrecipitation": 0.0
         },
@@ -65,9 +45,9 @@
           "name": "Tuesday",
           "startTime": "2026-12-15T06:00:00-07:00",
           "endTime": "2026-12-15T18:00:00-07:00",
-          "temperature": 68,
+          "temperature": 67,
           "temperatureUnit": "F",
-          "windSpeed": "0 mph",
+          "windSpeed": "0 to 5 mph",
           "shortForecast": "Sunny",
           "probabilityOfPrecipitation": 0.0
         },
@@ -75,7 +55,7 @@
           "name": "Tuesday Night",
           "startTime": "2026-12-15T18:00:00-07:00",
           "endTime": "2026-12-16T06:00:00-07:00",
-          "temperature": 42,
+          "temperature": 40,
           "temperatureUnit": "F",
           "windSpeed": "0 mph",
           "shortForecast": "Clear",
@@ -85,9 +65,9 @@
           "name": "Wednesday",
           "startTime": "2026-12-16T06:00:00-07:00",
           "endTime": "2026-12-16T18:00:00-07:00",
-          "temperature": 70,
+          "temperature": 69,
           "temperatureUnit": "F",
-          "windSpeed": "0 mph",
+          "windSpeed": "0 to 5 mph",
           "shortForecast": "Sunny",
           "probabilityOfPrecipitation": 0.0
         },
@@ -95,17 +75,37 @@
           "name": "Wednesday Night",
           "startTime": "2026-12-16T18:00:00-07:00",
           "endTime": "2026-12-17T06:00:00-07:00",
-          "temperature": 43,
+          "temperature": 42,
           "temperatureUnit": "F",
           "windSpeed": "0 mph",
-          "shortForecast": "Mostly Clear",
+          "shortForecast": "Clear",
           "probabilityOfPrecipitation": 0.0
         },
         {
           "name": "Thursday",
           "startTime": "2026-12-17T06:00:00-07:00",
           "endTime": "2026-12-17T18:00:00-07:00",
-          "temperature": 72,
+          "temperature": 71,
+          "temperatureUnit": "F",
+          "windSpeed": "0 mph",
+          "shortForecast": "Sunny",
+          "probabilityOfPrecipitation": 0.0
+        },
+        {
+          "name": "Thursday Night",
+          "startTime": "2026-12-17T18:00:00-07:00",
+          "endTime": "2026-12-18T06:00:00-07:00",
+          "temperature": 43,
+          "temperatureUnit": "F",
+          "windSpeed": "0 mph",
+          "shortForecast": "Clear",
+          "probabilityOfPrecipitation": 0.0
+        },
+        {
+          "name": "Friday",
+          "startTime": "2026-12-18T06:00:00-07:00",
+          "endTime": "2026-12-18T18:00:00-07:00",
+          "temperature": 71,
           "temperatureUnit": "F",
           "windSpeed": "0 mph",
           "shortForecast": "Sunny",
@@ -138,48 +138,28 @@
         "air_quality": "unavailable",
         "overall": "partial"
       },
-      "forecast_generated_at": "2026-12-13T23:20:30+00:00",
-      "forecast_updated_at": "2026-12-13T20:02:16+00:00",
+      "forecast_generated_at": "2026-12-15T07:44:16+00:00",
+      "forecast_updated_at": "2026-12-15T07:36:28+00:00",
       "nws_periods": [
         {
-          "name": "Tonight",
-          "startTime": "2026-12-13T18:00:00-05:00",
-          "endTime": "2026-12-14T06:00:00-05:00",
-          "temperature": 79,
-          "temperatureUnit": "F",
-          "windSpeed": "18 to 22 mph",
-          "shortForecast": "Slight Chance Showers And Thunderstorms then Chance Showers And Thunderstorms",
-          "probabilityOfPrecipitation": 35.0
-        },
-        {
-          "name": "Monday",
-          "startTime": "2026-12-14T06:00:00-05:00",
-          "endTime": "2026-12-14T18:00:00-05:00",
-          "temperature": 84,
-          "temperatureUnit": "F",
-          "windSpeed": "18 to 23 mph",
-          "shortForecast": "Chance Showers And Thunderstorms then Partly Sunny",
-          "probabilityOfPrecipitation": 26.0
-        },
-        {
-          "name": "Monday Night",
-          "startTime": "2026-12-14T18:00:00-05:00",
+          "name": "Overnight",
+          "startTime": "2026-12-15T02:00:00-05:00",
           "endTime": "2026-12-15T06:00:00-05:00",
-          "temperature": 79,
+          "temperature": 78,
           "temperatureUnit": "F",
-          "windSpeed": "15 to 18 mph",
-          "shortForecast": "Chance Rain Showers",
-          "probabilityOfPrecipitation": 39.0
+          "windSpeed": "18 mph",
+          "shortForecast": "Mostly Cloudy",
+          "probabilityOfPrecipitation": 14.0
         },
         {
           "name": "Tuesday",
           "startTime": "2026-12-15T06:00:00-05:00",
           "endTime": "2026-12-15T18:00:00-05:00",
-          "temperature": 83,
+          "temperature": 82,
           "temperatureUnit": "F",
-          "windSpeed": "14 to 18 mph",
+          "windSpeed": "12 to 17 mph",
           "shortForecast": "Showers And Thunderstorms",
-          "probabilityOfPrecipitation": 93.0
+          "probabilityOfPrecipitation": 84.0
         },
         {
           "name": "Tuesday Night",
@@ -187,39 +167,59 @@
           "endTime": "2026-12-16T06:00:00-05:00",
           "temperature": 62,
           "temperatureUnit": "F",
-          "windSpeed": "9 to 21 mph",
+          "windSpeed": "8 to 18 mph",
           "shortForecast": "Showers And Thunderstorms",
-          "probabilityOfPrecipitation": 93.0
+          "probabilityOfPrecipitation": 92.0
         },
         {
           "name": "Wednesday",
           "startTime": "2026-12-16T06:00:00-05:00",
           "endTime": "2026-12-16T18:00:00-05:00",
-          "temperature": 69,
+          "temperature": 72,
           "temperatureUnit": "F",
-          "windSpeed": "14 to 21 mph",
-          "shortForecast": "Rain Showers then Partly Sunny",
-          "probabilityOfPrecipitation": 79.0
+          "windSpeed": "15 to 18 mph",
+          "shortForecast": "Chance Rain Showers then Cloudy",
+          "probabilityOfPrecipitation": 25.0
         },
         {
           "name": "Wednesday Night",
           "startTime": "2026-12-16T18:00:00-05:00",
           "endTime": "2026-12-17T06:00:00-05:00",
-          "temperature": 63,
+          "temperature": 69,
           "temperatureUnit": "F",
-          "windSpeed": "10 to 14 mph",
-          "shortForecast": "Partly Cloudy",
-          "probabilityOfPrecipitation": 7.0
+          "windSpeed": "16 mph",
+          "shortForecast": "Mostly Cloudy then Chance Rain Showers",
+          "probabilityOfPrecipitation": 49.0
         },
         {
           "name": "Thursday",
           "startTime": "2026-12-17T06:00:00-05:00",
           "endTime": "2026-12-17T18:00:00-05:00",
+          "temperature": 75,
+          "temperatureUnit": "F",
+          "windSpeed": "12 to 15 mph",
+          "shortForecast": "Showers And Thunderstorms",
+          "probabilityOfPrecipitation": 93.0
+        },
+        {
+          "name": "Thursday Night",
+          "startTime": "2026-12-17T18:00:00-05:00",
+          "endTime": "2026-12-18T06:00:00-05:00",
+          "temperature": 66,
+          "temperatureUnit": "F",
+          "windSpeed": "13 to 18 mph",
+          "shortForecast": "Showers And Thunderstorms",
+          "probabilityOfPrecipitation": 83.0
+        },
+        {
+          "name": "Friday",
+          "startTime": "2026-12-18T06:00:00-05:00",
+          "endTime": "2026-12-18T18:00:00-05:00",
           "temperature": 74,
           "temperatureUnit": "F",
-          "windSpeed": "12 mph",
-          "shortForecast": "Rain Showers Likely",
-          "probabilityOfPrecipitation": 56.0
+          "windSpeed": "13 to 18 mph",
+          "shortForecast": "Slight Chance Rain Showers",
+          "probabilityOfPrecipitation": 18.0
         }
       ],
       "airnow": []
@@ -240,7 +240,8 @@
       "slug": "minneapolis-dog-cold-weather-risk",
       "risk_level": "incomplete",
       "reasons": [
-        "cold low near 12F",
+        "cold low near 9F",
+        "precipitation chance up to 61%",
         "no usable AirNow AQI observation in this snapshot"
       ],
       "data_status": {
@@ -248,44 +249,24 @@
         "air_quality": "unavailable",
         "overall": "partial"
       },
-      "forecast_generated_at": "2026-12-14T00:57:12+00:00",
-      "forecast_updated_at": "2026-12-14T00:51:42+00:00",
+      "forecast_generated_at": "2026-12-15T07:06:19+00:00",
+      "forecast_updated_at": "2026-12-15T06:51:12+00:00",
       "nws_periods": [
         {
-          "name": "Tonight",
-          "startTime": "2026-12-13T18:00:00-06:00",
-          "endTime": "2026-12-14T06:00:00-06:00",
-          "temperature": 21,
-          "temperatureUnit": "F",
-          "windSpeed": "5 mph",
-          "shortForecast": "Mostly Clear",
-          "probabilityOfPrecipitation": 0.0
-        },
-        {
-          "name": "Monday",
-          "startTime": "2026-12-14T06:00:00-06:00",
-          "endTime": "2026-12-14T18:00:00-06:00",
-          "temperature": 30,
-          "temperatureUnit": "F",
-          "windSpeed": "0 to 10 mph",
-          "shortForecast": "Sunny",
-          "probabilityOfPrecipitation": 0.0
-        },
-        {
-          "name": "Monday Night",
-          "startTime": "2026-12-14T18:00:00-06:00",
+          "name": "Overnight",
+          "startTime": "2026-12-15T01:00:00-06:00",
           "endTime": "2026-12-15T06:00:00-06:00",
-          "temperature": 12,
+          "temperature": 9,
           "temperatureUnit": "F",
           "windSpeed": "5 mph",
-          "shortForecast": "Mostly Clear",
+          "shortForecast": "Clear",
           "probabilityOfPrecipitation": 0.0
         },
         {
           "name": "Tuesday",
           "startTime": "2026-12-15T06:00:00-06:00",
           "endTime": "2026-12-15T18:00:00-06:00",
-          "temperature": 24,
+          "temperature": 22,
           "temperatureUnit": "F",
           "windSpeed": "0 to 5 mph",
           "shortForecast": "Sunny",
@@ -295,21 +276,21 @@
           "name": "Tuesday Night",
           "startTime": "2026-12-15T18:00:00-06:00",
           "endTime": "2026-12-16T06:00:00-06:00",
-          "temperature": 14,
+          "temperature": 12,
           "temperatureUnit": "F",
           "windSpeed": "0 to 5 mph",
           "shortForecast": "Mostly Clear",
-          "probabilityOfPrecipitation": 0.0
+          "probabilityOfPrecipitation": 4.0
         },
         {
           "name": "Wednesday",
           "startTime": "2026-12-16T06:00:00-06:00",
           "endTime": "2026-12-16T18:00:00-06:00",
-          "temperature": 34,
+          "temperature": 32,
           "temperatureUnit": "F",
           "windSpeed": "5 to 10 mph",
-          "shortForecast": "Mostly Cloudy then Chance Light Snow",
-          "probabilityOfPrecipitation": 49.0
+          "shortForecast": "Mostly Cloudy then Light Snow Likely",
+          "probabilityOfPrecipitation": 61.0
         },
         {
           "name": "Wednesday Night",
@@ -317,19 +298,39 @@
           "endTime": "2026-12-17T06:00:00-06:00",
           "temperature": 25,
           "temperatureUnit": "F",
-          "windSpeed": "5 to 10 mph",
-          "shortForecast": "Chance Light Snow",
-          "probabilityOfPrecipitation": 43.0
+          "windSpeed": "5 mph",
+          "shortForecast": "Chance Light Snow then Mostly Cloudy",
+          "probabilityOfPrecipitation": 50.0
         },
         {
           "name": "Thursday",
           "startTime": "2026-12-17T06:00:00-06:00",
           "endTime": "2026-12-17T18:00:00-06:00",
-          "temperature": 31,
+          "temperature": 32,
           "temperatureUnit": "F",
           "windSpeed": "5 to 10 mph",
           "shortForecast": "Partly Sunny",
-          "probabilityOfPrecipitation": 9.0
+          "probabilityOfPrecipitation": 1.0
+        },
+        {
+          "name": "Thursday Night",
+          "startTime": "2026-12-17T18:00:00-06:00",
+          "endTime": "2026-12-18T06:00:00-06:00",
+          "temperature": 18,
+          "temperatureUnit": "F",
+          "windSpeed": "0 to 5 mph",
+          "shortForecast": "Partly Cloudy",
+          "probabilityOfPrecipitation": 0.0
+        },
+        {
+          "name": "Friday",
+          "startTime": "2026-12-18T06:00:00-06:00",
+          "endTime": "2026-12-18T18:00:00-06:00",
+          "temperature": 30,
+          "temperatureUnit": "F",
+          "windSpeed": "0 to 5 mph",
+          "shortForecast": "Mostly Sunny",
+          "probabilityOfPrecipitation": 0.0
         }
       ],
       "airnow": []
@@ -350,7 +351,7 @@
       "slug": "denver-dog-outdoor-air-risk",
       "risk_level": "incomplete",
       "reasons": [
-        "cold low near 20F",
+        "cold conditions near 22F",
         "no usable AirNow AQI observation in this snapshot"
       ],
       "data_status": {
@@ -358,58 +359,38 @@
         "air_quality": "unavailable",
         "overall": "partial"
       },
-      "forecast_generated_at": "2026-12-14T01:00:06+00:00",
-      "forecast_updated_at": "2026-12-13T18:45:55+00:00",
+      "forecast_generated_at": "2026-12-15T07:00:22+00:00",
+      "forecast_updated_at": "2026-12-15T06:46:00+00:00",
       "nws_periods": [
         {
-          "name": "Tonight",
-          "startTime": "2026-12-13T18:00:00-07:00",
-          "endTime": "2026-12-14T06:00:00-07:00",
-          "temperature": 20,
-          "temperatureUnit": "F",
-          "windSpeed": "6 mph",
-          "shortForecast": "Mostly Cloudy",
-          "probabilityOfPrecipitation": 1.0
-        },
-        {
-          "name": "Monday",
-          "startTime": "2026-12-14T06:00:00-07:00",
-          "endTime": "2026-12-14T18:00:00-07:00",
-          "temperature": 39,
-          "temperatureUnit": "F",
-          "windSpeed": "3 to 7 mph",
-          "shortForecast": "Mostly Sunny",
-          "probabilityOfPrecipitation": 1.0
-        },
-        {
-          "name": "Monday Night",
-          "startTime": "2026-12-14T18:00:00-07:00",
+          "name": "Overnight",
+          "startTime": "2026-12-15T00:00:00-07:00",
           "endTime": "2026-12-15T06:00:00-07:00",
-          "temperature": 22,
+          "temperature": 23,
           "temperatureUnit": "F",
           "windSpeed": "7 mph",
-          "shortForecast": "Mostly Clear",
-          "probabilityOfPrecipitation": 0.0
+          "shortForecast": "Partly Cloudy",
+          "probabilityOfPrecipitation": 1.0
         },
         {
           "name": "Tuesday",
           "startTime": "2026-12-15T06:00:00-07:00",
           "endTime": "2026-12-15T18:00:00-07:00",
-          "temperature": 52,
+          "temperature": 54,
           "temperatureUnit": "F",
-          "windSpeed": "5 to 9 mph",
+          "windSpeed": "5 to 8 mph",
           "shortForecast": "Sunny",
-          "probabilityOfPrecipitation": 2.0
+          "probabilityOfPrecipitation": 1.0
         },
         {
           "name": "Tuesday Night",
           "startTime": "2026-12-15T18:00:00-07:00",
           "endTime": "2026-12-16T06:00:00-07:00",
-          "temperature": 26,
+          "temperature": 28,
           "temperatureUnit": "F",
-          "windSpeed": "5 to 16 mph",
-          "shortForecast": "Partly Cloudy",
-          "probabilityOfPrecipitation": 11.0
+          "windSpeed": "5 to 18 mph",
+          "shortForecast": "Mostly Clear",
+          "probabilityOfPrecipitation": 1.0
         },
         {
           "name": "Wednesday",
@@ -419,7 +400,7 @@
           "temperatureUnit": "F",
           "windSpeed": "5 to 13 mph",
           "shortForecast": "Sunny",
-          "probabilityOfPrecipitation": 7.0
+          "probabilityOfPrecipitation": 1.0
         },
         {
           "name": "Wednesday Night",
@@ -435,11 +416,31 @@
           "name": "Thursday",
           "startTime": "2026-12-17T06:00:00-07:00",
           "endTime": "2026-12-17T18:00:00-07:00",
+          "temperature": 50,
+          "temperatureUnit": "F",
+          "windSpeed": "7 mph",
+          "shortForecast": "Mostly Sunny",
+          "probabilityOfPrecipitation": 1.0
+        },
+        {
+          "name": "Thursday Night",
+          "startTime": "2026-12-17T18:00:00-07:00",
+          "endTime": "2026-12-18T06:00:00-07:00",
+          "temperature": 26,
+          "temperatureUnit": "F",
+          "windSpeed": "6 mph",
+          "shortForecast": "Partly Cloudy",
+          "probabilityOfPrecipitation": 1.0
+        },
+        {
+          "name": "Friday",
+          "startTime": "2026-12-18T06:00:00-07:00",
+          "endTime": "2026-12-18T18:00:00-07:00",
           "temperature": 51,
           "temperatureUnit": "F",
-          "windSpeed": "3 to 7 mph",
-          "shortForecast": "Mostly Sunny",
-          "probabilityOfPrecipitation": 0.0
+          "windSpeed": "7 mph",
+          "shortForecast": "Sunny",
+          "probabilityOfPrecipitation": 1.0
         }
       ],
       "airnow": []
@@ -460,7 +461,7 @@
       "slug": "seattle-dog-rain-walk-risk",
       "risk_level": "incomplete",
       "reasons": [
-        "precipitation chance up to 97%",
+        "precipitation chance up to 93%",
         "no usable AirNow AQI observation in this snapshot"
       ],
       "data_status": {
@@ -468,56 +469,36 @@
         "air_quality": "unavailable",
         "overall": "partial"
       },
-      "forecast_generated_at": "2026-12-14T02:46:59+00:00",
-      "forecast_updated_at": "2026-12-14T00:34:33+00:00",
+      "forecast_generated_at": "2026-12-15T06:54:59+00:00",
+      "forecast_updated_at": "2026-12-15T06:26:47+00:00",
       "nws_periods": [
         {
           "name": "Tonight",
-          "startTime": "2026-12-13T18:00:00-08:00",
-          "endTime": "2026-12-14T06:00:00-08:00",
-          "temperature": 45,
-          "temperatureUnit": "F",
-          "windSpeed": "5 to 13 mph",
-          "shortForecast": "Chance Light Rain",
-          "probabilityOfPrecipitation": 46.0
-        },
-        {
-          "name": "Monday",
-          "startTime": "2026-12-14T06:00:00-08:00",
-          "endTime": "2026-12-14T18:00:00-08:00",
-          "temperature": 53,
-          "temperatureUnit": "F",
-          "windSpeed": "12 to 15 mph",
-          "shortForecast": "Chance Light Rain",
-          "probabilityOfPrecipitation": 42.0
-        },
-        {
-          "name": "Monday Night",
-          "startTime": "2026-12-14T18:00:00-08:00",
+          "startTime": "2026-12-14T22:00:00-08:00",
           "endTime": "2026-12-15T06:00:00-08:00",
-          "temperature": 42,
+          "temperature": 43,
           "temperatureUnit": "F",
-          "windSpeed": "6 to 17 mph",
+          "windSpeed": "6 to 18 mph",
           "shortForecast": "Light Rain",
-          "probabilityOfPrecipitation": 97.0
+          "probabilityOfPrecipitation": 93.0
         },
         {
           "name": "Tuesday",
           "startTime": "2026-12-15T06:00:00-08:00",
           "endTime": "2026-12-15T18:00:00-08:00",
-          "temperature": 50,
+          "temperature": 49,
           "temperatureUnit": "F",
-          "windSpeed": "3 to 7 mph",
-          "shortForecast": "Mostly Sunny",
-          "probabilityOfPrecipitation": 4.0
+          "windSpeed": "7 mph",
+          "shortForecast": "Sunny",
+          "probabilityOfPrecipitation": 12.0
         },
         {
           "name": "Tuesday Night",
           "startTime": "2026-12-15T18:00:00-08:00",
           "endTime": "2026-12-16T06:00:00-08:00",
-          "temperature": 38,
+          "temperature": 37,
           "temperatureUnit": "F",
-          "windSpeed": "3 mph",
+          "windSpeed": "5 mph",
           "shortForecast": "Mostly Cloudy",
           "probabilityOfPrecipitation": 1.0
         },
@@ -525,31 +506,51 @@
           "name": "Wednesday",
           "startTime": "2026-12-16T06:00:00-08:00",
           "endTime": "2026-12-16T18:00:00-08:00",
-          "temperature": 48,
+          "temperature": 46,
           "temperatureUnit": "F",
-          "windSpeed": "1 to 5 mph",
-          "shortForecast": "Light Rain",
-          "probabilityOfPrecipitation": 83.0
+          "windSpeed": "2 to 6 mph",
+          "shortForecast": "Partly Sunny then Light Rain",
+          "probabilityOfPrecipitation": 82.0
         },
         {
           "name": "Wednesday Night",
           "startTime": "2026-12-16T18:00:00-08:00",
           "endTime": "2026-12-17T06:00:00-08:00",
-          "temperature": 44,
+          "temperature": 42,
           "temperatureUnit": "F",
-          "windSpeed": "5 to 8 mph",
+          "windSpeed": "7 mph",
           "shortForecast": "Light Rain",
-          "probabilityOfPrecipitation": 83.0
+          "probabilityOfPrecipitation": 82.0
         },
         {
           "name": "Thursday",
           "startTime": "2026-12-17T06:00:00-08:00",
           "endTime": "2026-12-17T18:00:00-08:00",
-          "temperature": 52,
+          "temperature": 50,
           "temperatureUnit": "F",
-          "windSpeed": "10 mph",
+          "windSpeed": "7 to 10 mph",
           "shortForecast": "Light Rain",
-          "probabilityOfPrecipitation": 75.0
+          "probabilityOfPrecipitation": 83.0
+        },
+        {
+          "name": "Thursday Night",
+          "startTime": "2026-12-17T18:00:00-08:00",
+          "endTime": "2026-12-18T06:00:00-08:00",
+          "temperature": 46,
+          "temperatureUnit": "F",
+          "windSpeed": "10 to 17 mph",
+          "shortForecast": "Light Rain",
+          "probabilityOfPrecipitation": 93.0
+        },
+        {
+          "name": "Friday",
+          "startTime": "2026-12-18T06:00:00-08:00",
+          "endTime": "2026-12-18T18:00:00-08:00",
+          "temperature": 50,
+          "temperatureUnit": "F",
+          "windSpeed": "15 mph",
+          "shortForecast": "Light Rain Likely",
+          "probabilityOfPrecipitation": 74.0
         }
       ],
       "airnow": []

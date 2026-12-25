@@ -34,7 +34,8 @@ VERIFICATION_TAGS = (
     '<meta name="google-site-verification" content="33-RSHdhGx_IC-b1_fpFOHyr-s0P35VSCOwIOFy6UAE">'
     '<meta name="naver-site-verification" content="d0084eb5ece035b3d7de4936181ae0dd92022175">'
 )
-HEAD_TAGS = ADSENSE_LOADER + GA4_TAG + FEED_LINK + VERIFICATION_TAGS
+FLEET_LOADER = '<script defer src="https://dashboard.item79.com/fleet-widget.js" data-affiliate-fleet-bootstrap></script>'
+HEAD_TAGS = ADSENSE_LOADER + GA4_TAG + FEED_LINK + VERIFICATION_TAGS + FLEET_LOADER
 
 SERIES = {
     "pet-food-inflation": {

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 import argparse
 import json
@@ -38,6 +38,9 @@ VERIFICATION_TAGS = (
 )
 
 
+FLEET_LOADER = '<script defer src="https://dashboard.item79.com/fleet-widget.js" data-affiliate-fleet-bootstrap></script>'
+
+
 def parse_dt(value: str) -> datetime:
     parsed = datetime.fromisoformat(value)
     if parsed.tzinfo is None:
@@ -50,8 +53,8 @@ def read_meta(path: Path) -> dict[str, str]:
     title = re.search(r"<title>(.*?)</title>", text, re.I | re.S)
     description = re.search(r'<meta name="description" content="(.*?)"', text, re.I | re.S)
     return {
-        "title": re.sub(r"\s+", " ", title.group(1)).strip() if title else path.stem,
-        "description": re.sub(r"\s+", " ", description.group(1)).strip() if description else "",
+        "title": unescape(re.sub(r"\s+", " ", title.group(1)).strip()) if title else path.stem,
+        "description": unescape(re.sub(r"\s+", " ", description.group(1)).strip()) if description else "",
         "slug": path.name,
     }
 
@@ -85,6 +88,8 @@ def normalize_published_html(html: str) -> str:
         html = html.replace("</head>", f"{FEED_LINK}</head>")
     if 'name="google-site-verification"' not in html:
         html = html.replace("</head>", f"{VERIFICATION_TAGS}</head>")
+    if "fleet-widget.js" not in html:
+        html = html.replace("</head>", f"{FLEET_LOADER}</head>")
     return html
 
 
@@ -114,8 +119,8 @@ def read_meta_from_html(html: str) -> dict[str, str]:
     title = re.search(r"<title>(.*?)</title>", html, re.I | re.S)
     description = re.search(r'<meta name="description" content="(.*?)"', html, re.I | re.S)
     return {
-        "title": re.sub(r"\s+", " ", title.group(1)).strip() if title else "BreedWise Guide",
-        "description": re.sub(r"\s+", " ", description.group(1)).strip() if description else "BreedWise dog breed planning guide.",
+        "title": unescape(re.sub(r"\s+", " ", title.group(1)).strip()) if title else "BreedWise Guide",
+        "description": unescape(re.sub(r"\s+", " ", description.group(1)).strip()) if description else "BreedWise dog breed planning guide.",
     }
 
 
@@ -269,7 +274,7 @@ def rebuild_blog_index() -> None:
     html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BreedWise Blog | Dog breed health-risk and cost planning guides</title><meta name="description" content="Read practical BreedWise guides about dog breed health risks, ownership costs, screening questions, and lifestyle fit."><link rel="stylesheet" href="../assets/site.css">
 <link rel="canonical" href="{BASE_URL}/blog/"><meta property="og:title" content="BreedWise Blog | Dog breed health-risk and cost planning guides"><meta property="og:description" content="Read practical BreedWise guides about dog breed health risks, ownership costs, screening questions, and lifestyle fit.">
-<meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:image" content="{BASE_URL}/assets/og-breedwise.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE_URL}/assets/og-breedwise.jpg"><meta name="theme-color" content="#2f6b54">{ADSENSE_LOADER}{GA4_TAG}{FEED_LINK}{VERIFICATION_TAGS}</head>
+<meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:image" content="{BASE_URL}/assets/og-breedwise.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{BASE_URL}/assets/og-breedwise.jpg"><meta name="theme-color" content="#2f6b54">{ADSENSE_LOADER}{GA4_TAG}{FEED_LINK}{VERIFICATION_TAGS}{FLEET_LOADER}</head>
 <body><header class="topbar"><nav class="nav" aria-label="Primary"><a class="brand" href="../index.html"><span class="mark" aria-hidden="true"></span><span>BreedWise</span></a><div class="navlinks"><a href="../blog/index.html">Blog</a><a href="../cost/index.html">Cost Data</a><a href="../outdoor-risk/index.html">Outdoor Risk</a><a href="../methodology/index.html">Methodology</a><a href="../about/index.html">About</a><a href="../contact/index.html">Contact</a><a href="../privacy-policy/index.html">Privacy</a><a href="../disclosures/index.html">Disclosures</a></div></nav></header><main><section class="hero"><div class="wrap"><p class="kicker">BreedWise Blog</p><h1>Dog breed planning guides built for useful decisions.</h1><p class="lead">Evidence-aware articles about breed health risks, ownership cost exposure, screening questions, and lifestyle fit. Each guide is written to help future owners ask better questions before commitment.</p></div></section><section class="wrap" style="padding:46px 0"><div class="blog-tools">{search_ui}<p class="blog-count" id="guide-count" aria-live="polite">{len(posts)} published guides</p><a class="button" href="../methodology/index.html">Review methodology</a></div><p class="note" id="guide-empty" hidden>No guide matches that search. Try a breed name or a single topic word such as grooming, apartment, or insurance.</p><div class="blog-grid">{cards}</div></section></main><footer class="footer"><div class="wrap"><span>&copy; 2026 BreedWise. Informational planning content only.</span><span><a href="../terms/index.html">Terms</a> &middot; <a href="../privacy-policy/index.html">Privacy Policy</a> &middot; <a href="../disclosures/index.html">Disclosures</a> &middot; <a href="../contact/index.html">Contact</a></span></div></footer>{search_script}</body></html>
 """
     site_metadata.write_if_changed(BLOG_DIR / "index.html", html)

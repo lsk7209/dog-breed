@@ -460,7 +460,7 @@ def page_head(title: str, description: str, canonical: str, kind: str = "article
         '<link rel="stylesheet" href="../assets/site.css">'
         f'<link rel="canonical" href="{canonical}"><meta name="robots" content="index,follow">'
         f'<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">'
-        f'<meta property="og:type" content="{kind}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2f6b54">'
+        f'<meta property="og:type" content="{kind}"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="{BASE_URL}/assets/og-breedwise.jpg"><meta name="twitter:image" content="{BASE_URL}/assets/og-breedwise.jpg"><meta name="theme-color" content="#2f6b54">'
         f"{HEAD_TAGS}</head>"
     )
 

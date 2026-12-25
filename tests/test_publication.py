@@ -234,5 +234,15 @@ class Batch(unittest.TestCase):
         self.assertEqual(item.findtext("description"), "é ü")
 
 
+class GeneratedPagesStayIntact(unittest.TestCase):
+    def test_titles_are_escaped_once_and_loader_is_kept(self):
+        publisher = load_script("publish_scheduled_posts")
+        html = publisher.normalize_published_html("<html><head><title>Your Dog&#x27;s Plan</title></head><body></body></html>")
+        self.assertIn("fleet-widget.js", html)
+        self.assertEqual(publisher.read_meta_from_html(html)["title"], "Your Dog's Plan")
+        for name in ("build_bls_cost_pages", "build_outdoor_risk_pages"):
+            self.assertIn("fleet-widget.js", load_script(name).HEAD_TAGS)
+
+
 if __name__ == "__main__":
     unittest.main()

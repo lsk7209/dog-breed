@@ -7,6 +7,8 @@ Canonical site: https://dogbreedcost.com/
 Important pages:
 - https://dogbreedcost.com/
 - https://dogbreedcost.com/blog/
+- https://dogbreedcost.com/cost/
+- https://dogbreedcost.com/cost/calculator/
 - https://dogbreedcost.com/methodology/
 - https://dogbreedcost.com/about/
 - https://dogbreedcost.com/contact/

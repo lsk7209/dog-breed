@@ -117,6 +117,17 @@ class Normalization(unittest.TestCase):
         for slug, page in legacy["pages"].items():
             self.assertIn("Recent BLS readings", bls.render_page(slug, page, legacy["updated"]))
 
+    def test_calculator_stays_linked_and_current(self):
+        import json
+        snapshot = json.loads((bls.DATA_DIR / "bls_pet_cost_cpi.json").read_text(encoding="utf-8"))
+        self.assertIn('href="calculator/index.html"', bls.render_index(snapshot))
+        for slug, page in snapshot["pages"].items():
+            self.assertIn('href="calculator/index.html"', bls.render_page(slug, page, snapshot["updated"]))
+        calculator = (bls.COST_DIR / "calculator" / "index.html").read_text(encoding="utf-8")
+        self.assertEqual(bls.refresh_calculator_cpi(calculator, snapshot), calculator)
+        publisher = load_script("publish_scheduled_posts")
+        self.assertIn("https://dogbreedcost.com/cost/calculator/", publisher.site_urls())
+
 
 if __name__ == "__main__":
     unittest.main()

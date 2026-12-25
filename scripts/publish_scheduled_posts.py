@@ -291,6 +291,8 @@ def site_urls() -> list[str]:
     urls.extend(f"blog/{path.name}" for path in sorted(BLOG_DIR.glob("*.html")) if path.name != "index.html")
     if COST_DIR.exists():
         urls.extend(f"cost/{path.name}" for path in sorted(COST_DIR.glob("*.html")) if path.name != "index.html")
+        if (COST_DIR / "calculator" / "index.html").exists():
+            urls.append("cost/calculator/")
     if RISK_DIR.exists():
         urls.extend(f"outdoor-risk/{path.name}" for path in sorted(RISK_DIR.glob("*.html")) if path.name != "index.html")
     return [f"{BASE_URL}/{url}" for url in urls]

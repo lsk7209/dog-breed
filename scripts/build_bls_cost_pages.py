@@ -331,6 +331,45 @@ def footer(prefix: str = "../") -> str:
     )
 
 
+CALCULATOR_CARD = (
+    '<a class="blog-card" href="calculator/index.html"><span class="tag">Calculator</span><h2>Dog Ownership Cost Calculator</h2>'
+    '<p>Total your own monthly and first-year dog costs, then stress-test the next three years against the same BLS series.</p>'
+    '<span class="read-more">Open calculator</span></a>'
+)
+CALCULATOR_SERIES = {"food": "pet-food-inflation", "supplies": "pet-supplies-inflation", "services": "pet-services-inflation"}
+
+
+def year_earlier_value(page: dict[str, object]) -> tuple[int, str, float]:
+    """The reading 12 months before the latest one, from the history or the API's own 12-month change."""
+    latest = page["latest"]
+    year = int(latest["year"]) - 1
+    for row in page["history"]:
+        if int(row["year"]) == year and row["period"] == latest["period"]:
+            return year, latest["period"], float(row["value"])
+    change = float(latest["pct_changes"]["12"])
+    return year, latest["period"], round(float(latest["value"]) / (1 + change / 100), 3)
+
+
+def refresh_calculator_cpi(html: str, dataset: dict[str, object]) -> str:
+    """Keep the calculator's embedded CPI readings equal to the saved BLS snapshot."""
+    lines = []
+    for key, slug in CALCULATOR_SERIES.items():
+        page = dataset["pages"][slug]
+        latest = page["latest"]
+        prior_year, prior_month, prior_value = year_earlier_value(page)
+        item = page["catalog"].get("item", page["title"])
+        lines.append(
+            f'    {key}: {{id:{json.dumps(page["series_id"])}, item:{json.dumps(item)}, '
+            f'latest:{{y:{int(latest["year"])}, m:{json.dumps(latest["period"])}, v:{float(latest["value"])}}}, '
+            f'prior:{{y:{prior_year}, m:{json.dumps(prior_month)}, v:{prior_value}}}}}'
+        )
+    block = "var CPI = {\n" + ",\n".join(lines) + "\n  };"
+    updated, found = re.subn(r"var CPI = \{.*?\n  \};", lambda _: block, html, count=1, flags=re.S)
+    if not found:
+        raise BLSDataError("calculator CPI block not found")
+    return updated
+
+
 def render_index(dataset: dict[str, object]) -> str:
     cards = []
     for slug, page in dataset["pages"].items():
@@ -347,6 +386,7 @@ def render_index(dataset: dict[str, object]) -> str:
         + f'<p class="lead">{escape(description)} Updated {escape(dataset["updated"])} from the BLS Public Data API.</p></div></section>'
         + '<section class="wrap" style="padding:46px 0"><div class="blog-grid">'
         + "\n".join(cards)
+        + CALCULATOR_CARD
         + '</div><div class="note" style="margin-top:28px"><strong>How to use this:</strong> CPI movement is not a personal quote. Use it to pressure-test recurring dog budgets, then confirm local prices with veterinarians, groomers, stores, trainers, and boarding providers.</div><article class="article" style="margin-top:38px"><h2>What this hub measures</h2><p>This hub groups three published U.S. Bureau of Labor Statistics Consumer Price Index series: pet food and treats, purchases of pets and pet supplies or accessories, and pet services. Each data note identifies its series ID, latest reported period, index value, and change calculations returned with that series. The pages are built from the BLS Public Data API rather than store listings or a private price survey.</p><p>An index is useful for seeing direction and change across a defined national series. It is not a dollar quote, local price list, forecast, or statement about what one dog will cost. The BLS catalogue describes these series as U.S. city average and not seasonally adjusted. A household should not convert an index level into a monthly bill or assume that it represents a nearby clinic, groomer, boarding provider, trainer, retailer, shelter, or breeder.</p><h2>How to read a data note</h2><ol><li>Start with the category that matches the decision: food for recurring feeding, supplies for setup and replacement gear, or services for support such as grooming, boarding, walking, and care assistance.</li><li>Check the reported period before using the number. The site shows the date recorded in the saved public-data snapshot; it is not a live quote.</li><li>Use the 12-month change as a budget stress test, then write down the local price evidence that would actually determine the household plan.</li><li>Keep separate lines for routine expenses, setup purchases, and an uncertainty reserve. A national CPI series cannot decide whether a particular service is necessary for a particular dog.</li></ol><h2>What to verify locally</h2><p>Collect the local facts that the public index cannot supply: food format and amount, replacement timing for crates or safety gear, grooming or boarding policies, availability of backup care, and any written rule that affects the household. For health, diet, medication, or treatment questions, use the relevant qualified professional rather than inferring an answer from CPI movement.</p><h2>Source and update record</h2><p>The underlying series are retrieved through the <a href="https://api.bls.gov/publicAPI/v2/timeseries/data/" rel="nofollow noopener">BLS Public Data API v2</a>. For definitions and release context, consult the <a href="https://www.bls.gov/cpi/" rel="nofollow noopener">BLS CPI program</a> and <a href="https://www.bls.gov/developers/api_signature_v2.htm" rel="nofollow noopener">API documentation</a>. BreedWise records the snapshot update date above each hub and data-note page. If a source changes, a series becomes unavailable, or a page overstates what the series supports, send the URL and source detail through <a href="../contact/index.html">Corrections</a>.</p><h2>Reading categories together</h2><p>Food, supplies, and services are separate series, not a breed score. Use them to ask whether the recurring food plan has room to move, whether setup assumes unrealistically cheap replacement gear, and whether a schedule depends on paid support. Compare like with like: the same series, reported period, and change window. Avoid comparing an index value from one category with a cash price from another.</p><h2>Editorial boundary</h2><p>BreedWise publishes educational planning material. This hub does not diagnose pets, recommend treatment, rank insurers, promise affordability, or decide whether a household should acquire a dog. Read the <a href="../methodology/index.html">methodology</a> for source, local-record, and professional-question boundaries.</p></article></section></main>'
         + footer("../")
     )
@@ -397,7 +437,7 @@ def render_page(slug: str, page: dict[str, object], updated: str) -> str:
         + '<div class="wrap content"><article class="article">'
         + f'<div class="callout"><strong>Short answer:</strong> The latest BLS CPI reading for {escape(page["catalog"].get("item", page["title"]))} is {escape(latest["value"])} for {escape(period_label(page))}. The BLS API reports a 12-month change of {escape(pct_text(page, "12"))}; the same-month year-over-year calculation from the downloaded series is {escape(yoy_text)}.</div>'
         + f'<h2 id="what-it-means">What this means for dog owners</h2><p>{escape(page["owner_note"])}</p><p>This page is not a price quote and does not estimate a single household bill. It turns a public inflation series into a planning signal that can be paired with breed size, grooming needs, health-risk questions, and local care access.</p>'
-        + f'<h2 id="budget-use">How to use this in a dog budget</h2><ul><li>Update recurring categories before choosing a breed, especially food and service-heavy breeds.</li><li>Keep a separate local quote for veterinary care, grooming, boarding, and training because CPI is a national index.</li><li>Use the <a href="../blog/five-year-dog-ownership-cost-framework.html">five-year dog ownership cost framework</a> to turn this index into a household budget review.</li></ul>'
+        + f'<h2 id="budget-use">How to use this in a dog budget</h2><ul><li>Update recurring categories before choosing a breed, especially food and service-heavy breeds.</li><li>Keep a separate local quote for veterinary care, grooming, boarding, and training because CPI is a national index.</li><li>Use the <a href="../blog/five-year-dog-ownership-cost-framework.html">five-year dog ownership cost framework</a> to turn this index into a household budget review.</li><li>Enter your own amounts in the <a href="calculator/index.html">dog ownership cost calculator</a> and it repeats your monthly lines at the pace shown on this page.</li></ul>'
         + f'<h2 id="breed-planning">Breed planning examples</h2><p>The value of this page is not the index number alone. The useful step is connecting the public-data trend to the kind of dog the household is considering. A small companion dog, a giant breed, a working dog, and a grooming-intensive breed can all face the same national CPI environment while creating very different household exposure.</p><ul>{examples}</ul>'
         + f'<h2 id="decision-checklist">Questions before choosing a breed</h2><p>Use these questions before expanding the shortlist. They help turn a general inflation signal into a concrete ownership plan.</p><ul>{questions}</ul>'
         + '<h2 id="what-not-to-infer">What not to infer from this data</h2><p>This CPI series does not say which breed is cheap, which owner should buy insurance, or what one local clinic, groomer, trainer, boarder, retailer, or shelter will charge. It also does not diagnose medical risk or predict an individual dog. Treat the data as a pressure test: if a budget only works when every recurring cost stays flat, the plan needs a larger reserve before adoption.</p>'
@@ -412,10 +452,10 @@ def render_page(slug: str, page: dict[str, object], updated: str) -> str:
 def update_sitemap(dataset: dict[str, object], changed_files: list[str] | None = None) -> None:
     """Bump lastmod only for pages whose HTML actually changed in this run."""
     urls = [f"{BASE_URL}/cost/"] + [f"{BASE_URL}/cost/{slug}.html" for slug in dataset["pages"]]
-    changed = [
-        f"{BASE_URL}/cost/" if name == "index.html" else f"{BASE_URL}/cost/{name}"
-        for name in (changed_files or [])
-    ]
+    if (ROOT / "cost" / "calculator" / "index.html").exists():
+        urls.append(f"{BASE_URL}/cost/calculator/")
+    changed = [f"{BASE_URL}/cost/{name.removesuffix('index.html')}" if name.endswith("index.html")
+               else f"{BASE_URL}/cost/{name}" for name in (changed_files or [])]
     site_metadata.update_sitemap_for_changes(ROOT / "sitemap.xml", changed, urls, site_metadata.today_kst())
 
 
@@ -445,6 +485,9 @@ def main() -> int:
     for slug, page in dataset["pages"].items():
         rendered[f"{slug}.html"] = render_page(slug, page, dataset["updated"])
     site_metadata.write_if_changed(DATA_DIR / "bls_pet_cost_cpi.json", json.dumps(dataset, indent=2, ensure_ascii=False))
+    calculator = COST_DIR / "calculator" / "index.html"
+    if calculator.exists():
+        rendered["calculator/index.html"] = refresh_calculator_cpi(calculator.read_text(encoding="utf-8"), dataset)
     changed = [name for name, html in rendered.items() if site_metadata.write_if_changed(COST_DIR / name, html)]
     update_sitemap(dataset, changed)
     print(json.dumps({"ok": True, "updated": dataset["updated"], "status": dataset.get("status", "complete"), "pages": list(dataset["pages"])}, ensure_ascii=False))

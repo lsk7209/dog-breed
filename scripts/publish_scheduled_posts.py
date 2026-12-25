@@ -112,6 +112,9 @@ def ensure_open_graph(html: str) -> str:
         html = html.replace("</head>", f'<meta property="og:title" content="{escape(meta["title"])}"></head>')
     if 'property="og:description"' not in html:
         html = html.replace("</head>", f'<meta property="og:description" content="{escape(meta["description"])}"></head>')
+    if 'property="og:image"' not in html:
+        image = f"{BASE_URL}/assets/og-breedwise.jpg"
+        html = html.replace("</head>", f'<meta property="og:image" content="{image}"><meta name="twitter:image" content="{image}"></head>')
     return html
 
 

@@ -16,5 +16,17 @@ for (const [id, expected] of Object.entries({ "out-monthly": "$100", "out-yearly
 }
 assert.match(html, /\$1,850/);
 assert.match(html, /emergency reserve/);
-assert.match(html, /Put monthly pet rent in Other recurring/);
+assert.match(html, /Put monthly pet rent and annual renewals in Other recurring/);
 console.log("First-year, recurring and one-time totals passed; reserve stays separate.");
+
+assert.match(html, /<label for="food">[^<]+<span class="calc-hint">[^<]+price ÷ days it lasts × 30\.4[^<]+\$61\/month\./);
+assert.match(html, /<input id="food"[^>]+placeholder="0">/);
+assert.doesNotMatch(html, /<input id="food"[^>]+\bvalue=/);
+assert.match(html, /annual license renewal ÷ 12/);
+assert.match(html, /A refundable deposit is cash needed upfront, not necessarily a final cost/);
+for (const id of ["food", "vet", "other", "acquire", "setup"]) nodes.get(id).value = "";
+nodes.get("food").value = Math.round(60 / 30 * 30.4);
+nodes.get("calc-form").events.input();
+assert.equal(nodes.get("out-monthly").textContent, "$61");
+assert.equal(nodes.get("out-yearly").textContent, "$732");
+console.log("Monthly food example matches the annual budget.");
